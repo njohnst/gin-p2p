@@ -1,0 +1,25 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "gin-rummy-dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "--openssl-legacy-provider",
+        "node_modules/next/dist/bin/next",
+        "dev",
+        "-p",
+        "3100"
+      ],
+      "port": 3100
+    },
+    {
+      "name": "gin-rummy-static",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/serve-static.mjs"
+      ],
+      "port": 3000
+    }
+  ]
+}

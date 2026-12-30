@@ -1,0 +1,15 @@
+{
+  "short_name": "Gin Rummy",
+  "name": "Gin Rummy",
+  "description": "Gin rummy for two: online, nearby without internet, or against the computer.",
+  "icons": [
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "icon-192.png", "type": "image/png", "sizes": "192x192" }
+  ],
+  "start_url": "../",
+  "scope": "../",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#10312c",
+  "background_color": "#10312c"
+}

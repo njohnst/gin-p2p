@@ -1,0 +1,584 @@
+/* Pages: a centred column that scrolls when it has to. */
+.page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background: var(--color-main-dark);
+}
+
+.page-column {
+  box-sizing: border-box;
+  max-width: 28rem;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* No specificity: the spacing classes win. */
+:where(.display) {
+  margin: 0;
+}
+
+.stack > * + * {
+  margin-top: 0.75rem;
+}
+
+/* Buttons */
+.btn {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.btn-primary {
+  background: var(--color-yellow);
+}
+
+.btn-quiet {
+  color: var(--color-white);
+  background: transparent;
+  border-color: rgba(169, 196, 187, 0.5);
+}
+
+.btn-small {
+  min-height: 36px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.875rem;
+}
+
+.link {
+  color: var(--color-lavender);
+}
+
+/* Forms */
+.field-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.text-field {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-lavender);
+  border-radius: 8px;
+  font: inherit;
+  color: var(--color-ink);
+  background: var(--color-paper);
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgba(169, 196, 187, 0.35);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.choice + .choice {
+  margin-top: 0.5rem;
+}
+
+.choice:focus-within,
+.choice.selected {
+  border-color: var(--color-yellow);
+}
+
+.choice input {
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0 0.75rem 0 0;
+  accent-color: var(--color-yellow);
+}
+
+.choice-hint {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--color-lavender);
+}
+
+.choices-inline {
+  display: flex;
+}
+
+.choices-inline .choice {
+  flex: 1;
+  margin: 0;
+  justify-content: center;
+}
+
+.choices-inline .choice + .choice {
+  margin-left: 0.5rem;
+}
+
+.choices-inline input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+/* Cards */
+.card {
+  --w: var(--card-w, 72px);
+  position: relative;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: block;
+  width: var(--w);
+  height: calc(var(--w) * 1.42);
+  padding: 0;
+  border: 1px solid #cfc5ad;
+  border-radius: calc(var(--w) * 0.1);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: -1px 1px 4px rgba(0, 0, 0, 0.35);
+  user-select: none;
+}
+
+.card.red {
+  color: var(--color-suit-red);
+}
+
+.card-index {
+  position: absolute;
+  top: calc(var(--w) * 0.06);
+  left: calc(var(--w) * 0.07);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(var(--w) * 0.3);
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums;
+  font-weight: 700;
+  font-size: calc(var(--w) * 0.29);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.card-suit {
+  font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.card-pip {
+  position: absolute;
+  right: calc(var(--w) * 0.1);
+  bottom: calc(var(--w) * 0.08);
+  font-size: calc(var(--w) * 0.62);
+  line-height: 1;
+}
+
+.card-back {
+  border: calc(var(--w) * 0.06) solid var(--color-paper);
+  background: repeating-linear-gradient(45deg, #8d2f2a 0 4px, #a5433b 4px 8px);
+}
+
+/* The table */
+.table {
+  position: relative;
+  --card-w: clamp(56px, min(17vw, 11.5vh), 104px);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 60rem;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0.5rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.table-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.scores {
+  display: flex;
+  align-items: baseline;
+}
+
+.seat {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+}
+
+.seat-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 11rem;
+}
+
+.seat-score {
+  margin-left: 0.6rem;
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-yellow);
+}
+
+.seat-tag {
+  margin-left: 0.6rem;
+  font-size: 0.8125rem;
+  color: var(--color-lavender);
+}
+
+/* Overlapping cards that always fit: every card but the last gives up what it must. */
+.fan {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.fan-slot {
+  flex: 0 1 var(--card-w);
+  min-width: 0;
+  position: relative;
+}
+
+.fan-slot:last-child {
+  flex-shrink: 0;
+}
+
+.fan-slot.group-start {
+  margin-left: 0.6rem;
+}
+
+.fan-opponent {
+  --card-w: 40px;
+  height: 44px;
+  overflow: hidden;
+}
+
+.fan-opponent .fan-slot {
+  flex-basis: 24px;
+}
+
+.hand {
+  padding-top: 22px;
+}
+
+.hand .card {
+  cursor: pointer;
+  transition: transform 0.12s ease-out;
+}
+
+.hand .card:disabled {
+  cursor: default;
+}
+
+.hand .card.selected {
+  transform: translateY(-20px);
+  border-color: var(--color-yellow);
+  box-shadow: 0 0 0 2px var(--color-yellow), 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+
+.hand .card.drawn {
+  border-top: 5px solid var(--color-yellow);
+}
+
+.meld-mark {
+  height: 4px;
+  margin-top: 6px;
+  background: transparent;
+}
+
+.melded .meld-mark {
+  background: var(--color-green);
+}
+
+.felt {
+  flex: 1;
+  min-height: calc(var(--card-w) * 1.42 + 5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.piles {
+  display: flex;
+}
+
+.pile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 0.9rem;
+}
+
+.pile-caption {
+  margin-top: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--color-lavender);
+}
+
+.pile button.card:not(:disabled) {
+  cursor: pointer;
+  box-shadow: 0 0 0 3px var(--color-yellow), 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.pile-empty {
+  border: 2px dashed rgba(169, 196, 187, 0.4);
+  background: transparent;
+  box-shadow: none;
+}
+
+.status {
+  min-height: 3.2rem;
+  margin: 0.75rem 0 0;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.status-log {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--color-lavender);
+}
+
+.hand-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.sorts {
+  display: flex;
+}
+
+.sorts button {
+  min-height: 36px;
+  padding: 0 0.6rem;
+  border: 0;
+  font-size: 0.875rem;
+  color: var(--color-lavender);
+  background: transparent;
+  cursor: pointer;
+}
+
+.sorts button[aria-pressed="true"] {
+  color: var(--color-white);
+  text-decoration: underline;
+  text-decoration-color: var(--color-yellow);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.deadwood {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-lavender);
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 0.5rem;
+}
+
+.actions .btn {
+  flex: 0 1 12rem;
+}
+
+.actions .btn + .btn {
+  margin-left: 0.6rem;
+}
+
+/* The end of a hand */
+.result {
+  --card-w: clamp(40px, 11vw, 60px);
+  box-sizing: border-box;
+  max-width: 40rem;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2rem;
+}
+
+.result-player {
+  margin-top: 1.5rem;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.5rem;
+}
+
+.meld-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.meld-group {
+  display: flex;
+  margin: 0 1rem 0.6rem 0;
+}
+
+.meld-group .card + .card {
+  margin-left: calc(var(--card-w) * -0.5);
+}
+
+.meld-group.loose .card {
+  filter: brightness(0.78);
+}
+
+.meld-group .card.laid-off {
+  box-shadow: 0 0 0 2px var(--color-yellow);
+  z-index: 1;
+}
+
+.score-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.score-table th,
+.score-table td {
+  padding: 0.35rem 0.25rem;
+  text-align: right;
+  border-bottom: 1px solid rgba(169, 196, 187, 0.2);
+}
+
+.score-table th:first-child,
+.score-table td:first-child {
+  text-align: left;
+}
+
+/* Messages */
+.messages {
+  width: min(22rem, 80vw);
+}
+
+.message-list {
+  max-height: 40vh;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+.prose {
+  line-height: 1.6;
+}
+
+.prose h2 {
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums;
+  font-size: 1.35rem;
+  margin: 2rem 0 0.5rem;
+}
+
+.prose p,
+.prose ul {
+  margin: 0.5rem 0;
+}
+
+.prose ul {
+  padding-left: 1.2rem;
+}
+
+/* Landscape phones: less air, so that the hand stays on screen. */
+@media (max-height: 480px) {
+  .table {
+    --card-w: clamp(48px, 15vh, 72px);
+  }
+
+  .fan-opponent {
+    display: none;
+  }
+
+  /* The opponent's name goes up into the bar, and the count beside the buttons. */
+  .table > section:first-of-type {
+    position: absolute;
+    top: 0.75rem;
+    left: 4.5rem;
+  }
+
+  .felt {
+    min-height: calc(var(--card-w) * 1.42 + 2.75rem);
+  }
+
+  .hand {
+    padding-top: 12px;
+  }
+
+  .hand .card.selected {
+    transform: translateY(-10px);
+  }
+
+  .deadwood {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 0.75rem;
+    margin: 0;
+    font-size: 0.75rem;
+  }
+
+  .actions {
+    min-height: 40px;
+    margin-top: 0.25rem;
+  }
+
+  .actions .btn {
+    min-height: 40px;
+    padding: 0.4rem 1rem;
+  }
+
+  .status {
+    min-height: 1.5rem;
+    margin-top: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hand .card,
+  .grow {
+    transition: none;
+  }
+}

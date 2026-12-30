@@ -1,0 +1,166 @@
+@import "./tachyons.css";
+@import "./tachyons-overrides.css";
+@import "./popover.css";
+@import "./table.css";
+@import "../../node_modules/nprogress/nprogress.css";
+
+/* The names (main-dark, lavender, yellow...) are those the shared connection components use. */
+:root {
+  --color-main-dark: #10312c;
+  --color-main: #1b463f;
+  --color-lavender: #a9c4bb;
+  --color-yellow: #e6b85c;
+  --color-white: #fbf6ea;
+  --color-red: #f08a78;
+  --color-green: #7fcf9d;
+  --color-paper: #fbf6ea;
+  --color-ink: #1d2b2a;
+  --color-suit-red: #b3302a;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+html,
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  width: 100%;
+  height: 100%;
+  color: var(--color-white);
+  background: var(--color-main-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  -webkit-appearance: none;
+  background-color: var(--color-paper);
+  font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 2px;
+}
+
+#nprogress .bar {
+  background: var(--color-yellow) !important;
+}
+
+.main-dark { color: var(--color-ink); }
+.lavender { color: var(--color-lavender); }
+.txt-yellow { color: var(--color-yellow); }
+.txt-green { color: var(--color-green); }
+.txt-red { color: var(--color-red); }
+.bg-main { background-color: var(--color-main); }
+.bg-main-dark { background: var(--color-main-dark); }
+.bg-cta { background-color: var(--color-yellow); }
+.bg-white { background: var(--color-white); }
+.bg-green { background: var(--color-green); }
+.bg-lavender-dot { background: var(--color-lavender); }
+.bg-red { background: var(--color-red); }
+.b--yellow { border-color: var(--color-yellow); }
+.b--yellow-light { border-color: rgba(230, 184, 92, 0.25); }
+.b--white { border-color: var(--color-lavender); }
+.shadow-light { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); }
+
+.grow { transition: transform 0.1s ease-in-out; }
+.grow:hover { transform: scale(1.03); }
+
+/* QR code invite (components/shareGame.tsx): white quiet zone keeps it scannable on the dark theme */
+.share-qr {
+  width: 180px;
+  height: 180px;
+}
+
+.share-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/**
+ * Nearby play (see ~/components/nearbyInvite, nearbyJoin, qrScanner)
+ */
+
+/* Invitations and replies: big, on pure white (with the standard quiet zone in the SVG), so that
+   phone camera apps read them from across a table. */
+.nearby-qr {
+  width: min(72vw, 280px);
+  height: min(72vw, 280px);
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.nearby-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.nearby-qr-placeholder {
+  background: transparent;
+  border: 1px dashed var(--color-lavender);
+}
+
+.nearby-link summary,
+.nearby-details summary {
+  list-style-position: inside;
+}
+
+/* The connection details report: plain text, small, wrapped (mDNS names and IPv6 are long). */
+.nearby-details-report {
+  max-height: 40vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #ccd;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* The camera preview: a square showing the centred part of the frame, which is what is decoded. */
+.qr-scanner {
+  position: relative;
+  width: min(60vw, 220px);
+  height: min(60vw, 220px);
+  overflow: hidden;
+  background: #000;
+}
+
+.qr-scanner video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.qr-scanner-frame {
+  position: absolute;
+  top: 12%;
+  right: 12%;
+  bottom: 12%;
+  left: 12%;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.qr-scanner-status {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(16, 49, 44, 0.8);
+}
+
+/* In nearby mode, pulling down to refresh would reload the page and close the links to the other
+   devices (see useNetworkMode). */
+html.nearby-mode,
+html.nearby-mode body {
+  overscroll-behavior-y: contain;
+}
